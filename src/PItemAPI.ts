@@ -1,10 +1,10 @@
 import { AllOperationResult, AllOptions, ComKey, FindOperationResult, FindOptions, Item, ItemQuery, PriKey } from "@fjell/types";
 import { HttpApi } from "@fjell/http-api";
-import { createAItemAPI } from "./AItemAPI";
-import { ClientApi } from "./ClientApi";
+import { createAItemAPI } from "./AItemAPI.js";
+import { ClientApi } from "./ClientApi.js";
 
-import LibLogger from "./logger";
-import { ClientApiOptions } from "./ClientApiOptions";
+import LibLogger from "./logger.js";
+import { ClientApiOptions } from "./ClientApiOptions.js";
 const logger = LibLogger.get('PItemAPI');
 
 /**

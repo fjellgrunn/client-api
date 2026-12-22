@@ -1,9 +1,9 @@
 import { ActionOperationMethod, ComKey, Item, LocKeyArray, OperationParams, PriKey } from "@fjell/types";
 import { HttpApi } from "@fjell/http-api";
 
-import { ClientApiOptions } from "../ClientApiOptions";
-import LibLogger from "../logger";
-import { Utilities } from "../Utilities";
+import { ClientApiOptions } from "../ClientApiOptions.js";
+import LibLogger from "../logger.js";
+import { Utilities } from "../Utilities.js";
 
 const logger = LibLogger.get('client-api', 'ops', 'action');
 

@@ -1,8 +1,8 @@
 import { Coordinate, Item } from "@fjell/types";
-import { ClientApi } from "./ClientApi";
+import { ClientApi } from "./ClientApi.js";
 import { InstanceFactory as BaseInstanceFactory, Registry, RegistryHub } from "@fjell/registry";
-import { createInstance, Instance } from "./Instance";
-import LibLogger from "./logger";
+import { createInstance, Instance } from "./Instance.js";
+import LibLogger from "./logger.js";
 
 const logger = LibLogger.get("InstanceFactory");
 

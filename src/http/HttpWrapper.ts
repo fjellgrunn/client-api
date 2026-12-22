@@ -4,7 +4,7 @@ import {
   createHttpError,
   createNetworkError,
   RateLimitError
-} from '../errors/index';
+} from '../errors/index.js';
 
 // Structured logger interface for agentic debugging
 const logger = {

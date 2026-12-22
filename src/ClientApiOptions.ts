@@ -1,7 +1,7 @@
 import { Item } from "@fjell/types";
-import { ClientApi } from "./ClientApi";
+import { ClientApi } from "./ClientApi.js";
 import { DeleteMethodOptions, GetMethodOptions, PostMethodOptions, PutMethodOptions } from "@fjell/http-api";
-import { RetryConfig } from "./http/HttpWrapper";
+import { RetryConfig } from "./http/HttpWrapper.js";
 
 export interface ClientApiOptions {
   readAuthenticated?: boolean;

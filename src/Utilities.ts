@@ -11,7 +11,7 @@ import {
 } from "@fjell/core";
 import { validatePK as coreValidatePK } from "@fjell/validation";
 
-import LibLogger from "./logger";
+import LibLogger from "./logger.js";
 import deepmerge from "deepmerge";
 
 const logger = LibLogger.get('client-api', 'Utility');
