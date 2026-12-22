@@ -9,9 +9,9 @@ import {
 import { queryToParams } from "@fjell/core";
 import { HttpApi, QueryParams } from "@fjell/http-api";
 
-import { ClientApiOptions } from "../ClientApiOptions";
-import LibLogger from "../logger";
-import { Utilities } from "../Utilities";
+import { ClientApiOptions } from "../ClientApiOptions.js";
+import LibLogger from "../logger.js";
+import { Utilities } from "../Utilities.js";
 
 const logger = LibLogger.get('client-api', 'ops', 'all');
 

@@ -11,11 +11,11 @@ import {
 import {
   HttpApi
 } from "@fjell/http-api";
-import { createAItemAPI, PathNamesArray } from "./AItemAPI";
+import { createAItemAPI, PathNamesArray } from "./AItemAPI.js";
 
-import LibLogger from "./logger";
-import { ClientApi } from "./ClientApi";
-import { ClientApiOptions } from "./ClientApiOptions";
+import LibLogger from "./logger.js";
+import { ClientApi } from "./ClientApi.js";
+import { ClientApiOptions } from "./ClientApiOptions.js";
 
 const logger = LibLogger.get('CItemAPI');
 

@@ -1,22 +1,22 @@
-export type { CItemApi } from "./CItemAPI";
-export type { PItemApi } from "./PItemAPI";
-export type { ClientApi } from "./ClientApi";
-export type { ClientApiOptions } from "./ClientApiOptions";
+export type { CItemApi } from "./CItemAPI.js";
+export type { PItemApi } from "./PItemAPI.js";
+export type { ClientApi } from "./ClientApi.js";
+export type { ClientApiOptions } from "./ClientApiOptions.js";
 
-export { createCItemApi } from "./CItemAPI";
-export { createPItemApi } from "./PItemAPI";
+export { createCItemApi } from "./CItemAPI.js";
+export { createPItemApi } from "./PItemAPI.js";
 
 // Registry components
-export * from './Instance';
-export * from './InstanceFactory';
-export * from './Registry';
+export * from './Instance.js';
+export * from './InstanceFactory.js';
+export * from './Registry.js';
 
 // Error handling
-export * from './errors/index';
-export * from './ops/errorHandling';
+export * from './errors/index.js';
+export * from './ops/errorHandling.js';
 
 // Re-export FjellHttpError from http-api for convenience
 export { FjellHttpError, isFjellHttpError, extractErrorInfo, type ErrorInfo } from '@fjell/http-api';
 
 // HTTP wrapper
-export * from './http/HttpWrapper';
+export * from './http/HttpWrapper.js';

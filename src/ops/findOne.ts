@@ -5,10 +5,10 @@ import {
 } from "@fjell/types";
 import { HttpApi, QueryParams } from "@fjell/http-api";
 
-import { finderToParams } from "../AItemAPI";
-import { ClientApiOptions } from "../ClientApiOptions";
-import LibLogger from "../logger";
-import { Utilities } from "../Utilities";
+import { finderToParams } from "../AItemAPI.js";
+import { ClientApiOptions } from "../ClientApiOptions.js";
+import LibLogger from "../logger.js";
+import { Utilities } from "../Utilities.js";
 
 const logger = LibLogger.get('client-api', 'ops', 'find');
 

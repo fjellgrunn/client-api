@@ -2,12 +2,12 @@
 import { Item } from "@fjell/types";
 import { HttpApi } from "@fjell/http-api";
 
-import { ClientApiOptions } from "./ClientApiOptions";
-import { getOperations } from "./ops";
-import { createUtilities } from "./Utilities";
-import { ClientApi } from "./ClientApi";
+import { ClientApiOptions } from "./ClientApiOptions.js";
+import { getOperations } from "./ops/index.js";
+import { createUtilities } from "./Utilities.js";
+import { ClientApi } from "./ClientApi.js";
 
-import LibLogger from "./logger";
+import LibLogger from "./logger.js";
 
 const logger = LibLogger.get('AItemAPI');
 
