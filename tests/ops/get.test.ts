@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 import { getGetOperation } from '../../src/ops/get';
 import { ComKey, Item, PriKey } from "@fjell/types";
+import { FjellHttpError } from '@fjell/http-api';
 
 // Mock the logger
 vi.mock('../../src/logger', () => ({
@@ -104,6 +105,57 @@ describe('getGetOperation', () => {
     const result = await get('non-existent-id' as PriKey<'test'>);
 
     expect(result).toBeNull();
+    expect(mockErrorHandler).not.toHaveBeenCalled();
+  });
+
+  test('a structured 404 returns null without retrying or invoking the error handler', async () => {
+    const error = new FjellHttpError('Person not found', {
+      code: 'NOT_FOUND',
+      message: 'Person not found',
+      operation: { type: 'get', name: 'person', params: {} },
+      context: { itemType: 'person' },
+    }, 404);
+    mockApi.httpGet.mockRejectedValue(error);
+    const get = getGetOperation(mockApi, mockApiOptions, mockUtilities);
+
+    await expect(get('missing' as PriKey<'test'>)).resolves.toBeNull();
+    expect(mockApi.httpGet).toHaveBeenCalledTimes(1);
+    expect(mockUtilities.validatePK).not.toHaveBeenCalled();
+    expect(mockErrorHandler).not.toHaveBeenCalled();
+  });
+
+  test('a structured 403 is not retried and keeps its identity if the error hook throws a string', async () => {
+    const error = new FjellHttpError('Permission denied', {
+      code: 'PERMISSION_ERROR',
+      message: 'Permission denied',
+      operation: { type: 'get', name: 'person', params: {} },
+      context: { itemType: 'person' },
+      technical: { requestId: 'trace-person', timestamp: '2026-01-01T00:00:00Z' },
+    }, 403);
+    mockApi.httpGet.mockRejectedValue(error);
+    mockErrorHandler.mockImplementation(() => { throw 'observer failed'; });
+    const get = getGetOperation(mockApi, mockApiOptions, mockUtilities);
+
+    await expect(get('restricted' as PriKey<'test'>)).rejects.toBe(error);
+    expect(mockApi.httpGet).toHaveBeenCalledTimes(1);
+    expect(mockErrorHandler).toHaveBeenCalledExactlyOnceWith(error, expect.objectContaining({
+      operation: 'get', path: '/test/restricted',
+    }));
+  });
+
+  test('a terminal statusCode failure rejects with context even without an error hook', async () => {
+    const error = Object.assign(new Error('Service unavailable'), { statusCode: 503 });
+    mockApi.httpGet.mockRejectedValue(error);
+    mockApiOptions.retryConfig.maxRetries = 0;
+    delete mockApiOptions.errorHandler;
+    const get = getGetOperation(mockApi, mockApiOptions, mockUtilities);
+
+    await expect(get('unavailable' as PriKey<'test'>)).rejects.toMatchObject({
+      status: 503,
+      originalError: error,
+      context: expect.objectContaining({ operation: 'get', path: '/test/unavailable' }),
+    });
+    expect(mockApi.httpGet).toHaveBeenCalledTimes(1);
     expect(mockErrorHandler).not.toHaveBeenCalled();
   });
 
