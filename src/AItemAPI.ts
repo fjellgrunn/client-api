@@ -75,7 +75,7 @@ export const createAItemAPI = <
     mergedOptions = defaultOptions;
   }
 
-  const utilities = createUtilities<V, S, L1, L2, L3, L4, L5>(pkType, pathNames);
+  const utilities = createUtilities<V, S, L1, L2, L3, L4, L5>(pkType, pathNames, mergedOptions.parentTypes);
   const operations = getOperations<V, S, L1, L2, L3, L4, L5>(api, mergedOptions, utilities);
 
   return {

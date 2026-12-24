@@ -167,3 +167,87 @@ For detailed documentation, see:
 
 Apache-2.0
 
+
+## Safe creates and lost replies
+
+`create()` and `HttpWrapper.post()` send a normal POST once, even when
+`retryConfig` or `writeRetryConfig` allows retries. A timeout can occur **after**
+commit. Catch `isCreateOutcomeUnknown(error)`, reconcile with the server using
+a business identifier or `error.requestId` if present, and avoid starting a
+second create until the outcome is known. HTTP conflicts remain conflicts.
+
+`readRetryConfig` overrides the shared retry settings on `get` and `find`.
+`writeRetryConfig` overrides them on `update`, `remove` and replayable creates.
+A zero limit disables retries. These options do not add retry loops to other
+operations. Disable retries in proxies or custom HTTP clients for ordinary POSTs.
+
+### Optional server-backed create replay
+
+Only enable `createReplay` when the server atomically binds an ID to the
+authenticated principal, operation, full resource path and exact JSON payload
+and stores the resulting key in the same transaction as the write. Concurrent
+duplicates must return the original result. Reusing an ID for a different
+request must fail with HTTP 409. Keep that record for the full retry and
+reconciliation window. A header alone cannot provide these guarantees.
+
+```ts
+const teams = createPItemApi<Team, "team">(http, "team", "teams", {
+  readRetryConfig: { maxRetries: 3 },
+  writeRetryConfig: { maxRetries: 1 },
+  createReplay: {
+    currentActor: () => session.accountId,
+    requestId: () => crypto.randomUUID(),
+    async post({ requestId, path, body, actor }) {
+      if (session.accountId !== actor) throw new Error("Session changed")
+      const reply = await fetch(path, {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json", "Idempotency-Key": requestId },
+        body
+      })
+      if (!reply.ok) throw Object.assign(new Error("Create failed"), { status: reply.status })
+      return reply.json()
+    }
+  }
+})
+```
+
+This adapter **replaces** the ordinary HTTP POST and owns authentication,
+headers, base URL and status handling. The server must derive the actor from
+its credentials. The client freezes the request once per call, checks the
+actor before retries and never falls back to a plain POST. Each new call
+requests a new ID. Use a durable operation ID when resuming an existing write.
+
+### One route for nested records
+
+Declare each record type and its URL alias together, starting with the
+item and moving up its parent chain. The types form the coordinate used
+by the cache behind the React adapter.
+
+```ts
+import { defineContainedRoute } from "@fjell/client-api"
+import { createCoordinate } from "@fjell/core"
+import type { Item } from "@fjell/types"
+
+type Goal = Item<"goal", "player", "team"> & { minute: number }
+const goals = defineContainedRoute(
+  ["goal", "scores"], ["player", "athletes"], ["team", "squads"]
+)
+const goalCoordinate = createCoordinate(goals.kta, [])
+const goalClient = goals.createClient<Goal>(http)
+const page = await goalClient.all({}, [
+  { kt: "player", lk: 0 }, { kt: "team", lk: 7 }
+])
+// GET /squads/7/athletes/0/scores
+```
+
+The client checks the complete parent chain before dispatch, including IDs of
+zero, and encodes every ID as one URL segment. Existing `createCItemApi` calls
+can opt into the same checks by supplying `parentTypes` in immediate-parent-first
+order with their existing root-first URL aliases. The server must still check
+ownership and permissions independently.
+
+A replay transport must return the created item's key and, for contained
+items, the full parent path. If a response is invalid, the client stops
+and marks the outcome unknown. A later refusal cannot rule out a previous
+commit after a lost response. Reconcile with the original request ID.

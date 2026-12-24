@@ -7,7 +7,8 @@ import { Utilities } from "../../src/Utilities";
 import * as errorHandling from "../../src/ops/errorHandling";
 
 // Mock the error handling module
-vi.mock("../../src/ops/errorHandling", () => ({
+vi.mock("../../src/ops/errorHandling", async importOriginal => ({
+  ...await importOriginal<typeof errorHandling>(),
   shouldRetryError: vi.fn(),
   calculateRetryDelay: vi.fn(),
   enhanceError: vi.fn(),
@@ -32,6 +33,7 @@ describe("getCreateOperation", () => {
   };
 
   const mockCreatedItem: TestItem = {
+    key: { kt: "test", pk: "test-123" },
     id: "test-123",
     name: "Test Item",
     data: { value: 123 }
@@ -150,6 +152,14 @@ describe("getCreateOperation", () => {
   });
 
   describe("error handling and retries", () => {
+    beforeEach(() => {
+      mockApiOptions.createReplay = {
+        currentActor: () => "test-actor",
+        requestId: () => "test-request",
+        post: ({ path, body }) => mockHttpApi.httpPost(path, JSON.parse(body))
+      };
+    });
+
     it("should not retry on non-retryable errors", async () => {
       // Setup
       const clientError = new Error("Client error");

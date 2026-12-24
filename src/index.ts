@@ -3,6 +3,7 @@ export type { PItemApi } from "./PItemAPI.js";
 export type { ClientApi } from "./ClientApi.js";
 export type { ClientApiOptions } from "./ClientApiOptions.js";
 
+export { defineContainedRoute } from './containedRoute.js';
 export { createCItemApi } from "./CItemAPI.js";
 export { createPItemApi } from "./PItemAPI.js";
 
@@ -10,6 +11,9 @@ export { createPItemApi } from "./PItemAPI.js";
 export * from './Instance.js';
 export * from './InstanceFactory.js';
 export * from './Registry.js';
+
+export type { CreateReplayRequest, CreateReplayTransport, UnknownCreateOutcome } from './createReplay.js';
+export { isCreateOutcomeUnknown } from './createReplay.js';
 
 // Error handling
 export * from './errors/index.js';

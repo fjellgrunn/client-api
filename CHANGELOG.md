@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Send each ordinary create or wrapper POST once. Report uncertain outcomes for reconciliation without automatically replaying a write.
+
+### Added
+- Configure safe read retries and write retries separately. Enable create replay only through an explicit transport backed by server idempotency.
+- Define a contained item's ordered keys and URL aliases once for strict routing and typed cache coordinates.
+
 ### Changed
 - Bump vitest to 4.1.x; drop unused `@vitest/coverage-istanbul`
 - Add coverage thresholds (lines/functions/statements 90, branches 80)
