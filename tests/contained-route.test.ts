@@ -99,3 +99,20 @@ describe('defineContainedRoute', () => {
     expect(httpPut).not.toHaveBeenCalled();
   });
 });
+
+it('uses a supplied composite key for both the body and the parent path', async () => {
+  const { client, httpPost } = fixture();
+  await expect(client.create({}, { key })).resolves.toMatchObject({ key });
+  expect(httpPost).toHaveBeenCalledExactlyOnceWith(
+    '/squads/A%2FB/athletes/0/scores', { key }, expect.anything());
+});
+
+it('uses a composite create key on the existing pathNames API without a separate locations option', async () => {
+  const httpPost = vi.fn().mockResolvedValue({ key });
+  const client = createCItemApi<Goal, 'goal', 'player', 'team'>(
+    { httpPost } as Partial<HttpApi> as HttpApi, 'goal', ['squads', 'athletes', 'scores']);
+  const simple = { ...key, loc: [loc[0], { kt: 'team' as const, lk: 'B' }] as typeof loc };
+  httpPost.mockResolvedValue({ key: simple });
+  await expect(client.create({}, { key: simple })).resolves.toMatchObject({ key: simple });
+  expect(httpPost).toHaveBeenCalledExactlyOnceWith('/squads/B/athletes/0/scores', { key: simple }, expect.anything());
+});

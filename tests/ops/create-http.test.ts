@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { HttpApi } from '@fjell/http-api';
+import { getHttpApi, HttpApi } from '@fjell/http-api';
 import { Item } from '@fjell/types';
 import { once } from 'node:events';
 import { createServer } from 'node:http';
@@ -67,6 +67,46 @@ it('reconciles a dropped connection with the original key over HTTP', async () =
     expect(committed.size).toBe(1);
     expect(httpPost).not.toHaveBeenCalled();
   } finally {
+    server.closeAllConnections();
+    await new Promise<void>(resolve => server.close(() => resolve()));
+  }
+});
+
+it('sends an options-only primary key inside the JSON item and preserves zero over HTTP', async () => {
+  const bodies: unknown[] = [];
+  const server = createServer(async (req, res) => {
+    if (req.method !== 'POST' || req.url !== '/teams') {
+      res.writeHead(404).end();
+      return;
+    }
+    let json = '';
+    for await (const chunk of req) json += chunk;
+    const body = JSON.parse(json);
+    bodies.push(body);
+    res.writeHead(201, { 'content-type': 'application/json' });
+    res.end(JSON.stringify({ ...body, key: body.key ?? { kt: 'team', pk: 99 } }));
+  });
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  vi.stubGlobal('fetch', fetch);
+  try {
+    const address = server.address();
+    if (!address || typeof address === 'string') throw new Error('No test server address');
+    const http = getHttpApi({
+      config: { url: `http://127.0.0.1:${address.port}`, clientName: 'keyed-create', requestCredentials: 'omit' },
+      populateAuthHeader: async () => {},
+      uploadAsyncFile: async () => { throw new Error('Unexpected file upload'); }
+    });
+    type Team = Item<'team'> & { name: string };
+    const team = createPItemApi<Team, 'team'>(http, 'team', 'teams');
+    const key = { kt: 'team' as const, pk: 0 };
+    const input = Object.freeze({ name: 'Storm' });
+    const [result] = await Promise.allSettled([team.create(input, { key })]);
+    expect(bodies).toEqual([{ name: 'Storm', key }]);
+    expect(result).toMatchObject({ status: 'fulfilled', value: { name: 'Storm', key } });
+    expect(input).toEqual({ name: 'Storm' });
+  } finally {
+    vi.unstubAllGlobals();
     server.closeAllConnections();
     await new Promise<void>(resolve => server.close(() => resolve()));
   }

@@ -228,3 +228,13 @@ describe('ambiguous outcomes', () => {
     expect(post).not.toHaveBeenCalled();
   });
 });
+
+it('serializes an explicit replay key without overwriting ordinary top-level fields', async () => {
+  const key = { kt: 'team' as const, pk: 0 };
+  const input = { name: 'Skis', pk: 'catalogue', kt: 'winter' };
+  const post = vi.fn(async (request: CreateReplayRequest) => ({ ...JSON.parse(request.body), key }));
+  const client = createTeam({}, { createReplay: { currentActor: () => 'staff', requestId: () => 'k1', post } });
+  await expect(client.create(input, { key })).resolves.toMatchObject({ key });
+  expect(post).toHaveBeenCalledOnce();
+  expect(JSON.parse(post.mock.calls[0][0].body)).toEqual({ ...input, key });
+});

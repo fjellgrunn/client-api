@@ -117,6 +117,12 @@ await api.create(item, { locations });
 await api.create(item, { key: { kt: 'user', pk: 'custom-id' } });
 ```
 
+When using `create(item, { key })`, the request JSON contains the nested
+`key` property, including when `key.pk` is zero. A contained key supplies
+the ordered parent locations for the URL. The server must support and
+authorize client-supplied identifiers. A different returned identifier is
+an uncertain outcome. Reconcile it before any further write.
+
 #### 2. Action Parameters
 
 ```typescript

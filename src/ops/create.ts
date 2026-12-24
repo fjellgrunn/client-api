@@ -49,7 +49,7 @@ export const getCreateOperation = <
     options?: CreateOptions<S, L1, L2, L3, L4, L5>
   ): Promise<V> => {
     const requestedKey = options?.key ?? item.key;
-    const strictRoute = !!(apiOptions.parentTypes || apiOptions.createReplay);
+    const strictRoute = !!(apiOptions.parentTypes || apiOptions.createReplay || requestedKey?.loc);
     const locations: LocKeyArray<L1, L2, L3, L4, L5> | [] = options?.locations ??
       (strictRoute ? requestedKey?.loc ?? item.key?.loc : void 0) ?? [];
     checkWriteRoute(item.key, options?.key, strictRoute ? locations : options?.locations);
@@ -60,11 +60,9 @@ export const getCreateOperation = <
     const requestOptions = Object.assign({}, apiOptions.postOptions, { isAuthenticated: apiOptions.writeAuthenticated });
     utilities.verifyLocations(locations);
     
-    // If a key was provided in options, include it in the item
-    let itemToCreate = item;
-    if (options?.key) {
-      itemToCreate = { ...item, ...options.key };
-    }
+    // A key is part of the JSON item. Spreading its members into the body
+    // would change user fields and cause servers to allocate a different ID.
+    const itemToCreate = options?.key ? { ...item, key: options.key } : item;
 
     const loc: LocKeyArray<L1, L2, L3, L4, L5> | [] = locations;
     const operationContext = {
