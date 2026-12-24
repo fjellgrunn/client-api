@@ -45,9 +45,11 @@ export function prepareCreate(
   return Object.freeze({ requestId, actor, operation: 'create', path, body, isAuthenticated });
 }
 
-export function markUnknown(error: Error, requestId?: string): UnknownCreateOutcome {
+export function markUnknown(error: unknown, requestId?: string): UnknownCreateOutcome {
   // Preserve typed HTTP errors when possible, including the status and cause.
-  const target = Object.isExtensible(error) && !('outcome' in error) && !('requestId' in error)
-    ? error : new Error(error.message, { cause: error });
+  const message = error && typeof error === 'object' && 'message' in error && typeof error.message === 'string'
+    ? error.message : 'Create outcome unknown';
+  const target = error instanceof Error && Object.isExtensible(error) && !('outcome' in error) && !('requestId' in error)
+    ? error : new Error(message, { cause: error });
   return Object.assign(target, { outcome: 'unknown' as const, ...(requestId && { requestId }) });
 }

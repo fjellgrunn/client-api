@@ -142,6 +142,42 @@ describe('ambiguous outcomes', () => {
   const replay = (post: (request: CreateReplayRequest) => Promise<unknown>, currentActor = actor) =>
     createTeam({}, { createReplay: { post, currentActor, requestId }, writeRetryConfig: quick });
 
+  it('checks the caller-supplied body key on replay and never resends a wrong response', async () => {
+    const post = vi.fn().mockResolvedValue(team);
+    const key = { kt: 'team' as const, pk: 0 };
+    await expect(replay(post).create({ key })).rejects.toMatchObject({ outcome: 'unknown', requestId: 'req-123' });
+    expect(post).toHaveBeenCalledOnce();
+  });
+
+  it('rejects disagreeing body and option keys before sending', async () => {
+    const post = vi.fn().mockResolvedValue(team);
+    await expect(replay(post).create({ key: { kt: 'team', pk: 0 } }, { key: team.key })).rejects.toThrow(/conflict/i);
+    expect(post).not.toHaveBeenCalled();
+  });
+
+  it('keeps non-Error transport rejections reconcilable without mutating the rejection', async () => {
+    const error = { context: { operation: 'create' }, message: 'no response' };
+    const post = vi.fn().mockRejectedValue(error);
+    const result = await replay(post).create({}).catch(e => e);
+    expect(isCreateOutcomeUnknown(result)).toBe(true);
+    expect(result).toMatchObject({ message: 'no response', requestId: 'req-123', cause: error });
+    expect(error).not.toHaveProperty('outcome');
+    expect(post).toHaveBeenCalledOnce();
+  });
+
+  it.each([{ key: { kt: 'team' } }, { key: { kt: 'team', pk: '' } }, { key: { kt: 'team', pk: null } }])(
+    'reports an invalid plain POST response as unknown without another write (%j)', async result => {
+      const httpPost = vi.fn().mockResolvedValue(result);
+      await expect(createTeam({ httpPost }).create({})).rejects.toMatchObject({ outcome: 'unknown' });
+      expect(httpPost).toHaveBeenCalledOnce();
+    });
+
+  it('accepts zero in a plain POST response', async () => {
+    const httpPost = vi.fn().mockResolvedValue({ key: { kt: 'team', pk: 0 } });
+    await expect(createTeam({ httpPost }).create({})).resolves.toMatchObject({ key: { pk: 0 } });
+    expect(httpPost).toHaveBeenCalledOnce();
+  });
+
   it('preserves the first ambiguity when a retry gets a definite refusal', async () => {
     const post = vi.fn().mockRejectedValueOnce(new Error('timeout'))
       .mockRejectedValueOnce(Object.assign(new Error('timeout in request'), { status: 403 }));

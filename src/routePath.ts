@@ -37,16 +37,24 @@ export function routePath(itemType: string, aliases: string[], parentTypes: read
   return { verify, path };
 }
 
+// URL segments arrive as strings. Only match the exact decimal spelling of
+// a safe integer. Do not parse, trim or change the authoritative key.
+function sameId(left: unknown, right: unknown): boolean {
+  return left === right ||
+    (Number.isSafeInteger(left) && String(left) === right) ||
+    (Number.isSafeInteger(right) && String(right) === left);
+}
+
 export function checkWriteRoute(
   item: Key | undefined, target: Key | undefined, locations?: readonly Parent[]
 ) {
-  if (item && target && (item.kt !== target.kt || item.pk !== target.pk)) {
+  if (item && target && (item.kt !== target.kt || !sameId(item.pk, target.pk))) {
     throw new Error('Conflicting item key for write');
   }
   const parents = target?.loc ?? locations ?? item?.loc;
   for (const path of [item?.loc, target?.loc, locations]) {
     if (parents && path && (parents.length !== path.length ||
-      parents.some((p, i) => p.kt !== path[i]?.kt || p.lk !== path[i]?.lk))) {
+      parents.some((p, i) => p.kt !== path[i]?.kt || !sameId(p.lk, path[i]?.lk)))) {
       throw new Error('Conflicting parent locations for write');
     }
   }

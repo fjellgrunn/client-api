@@ -48,11 +48,12 @@ export const getCreateOperation = <
     item: Partial<Item<S, L1, L2, L3, L4, L5>>,
     options?: CreateOptions<S, L1, L2, L3, L4, L5>
   ): Promise<V> => {
-    // Extract locations or key from options for backward compatibility
+    const requestedKey = options?.key ?? item.key;
+    const strictRoute = !!(apiOptions.parentTypes || apiOptions.createReplay);
     const locations: LocKeyArray<L1, L2, L3, L4, L5> | [] = options?.locations ??
-      (apiOptions.parentTypes && (options?.key?.loc ?? item.key?.loc)) ?? [];
+      (strictRoute ? requestedKey?.loc ?? item.key?.loc : void 0) ?? [];
+    checkWriteRoute(item.key, options?.key, strictRoute ? locations : options?.locations);
     if (apiOptions.parentTypes) {
-      checkWriteRoute(item.key, options?.key, locations);
       if (options?.key?.loc) utilities.getPath(options.key);
       if (item.key?.loc) utilities.getPath(item.key);
     }
@@ -75,8 +76,8 @@ export const getCreateOperation = <
 
     const transport = apiOptions.createReplay;
     // Capture the identity too. Callers can mutate location arrays while a response is pending.
-    const parents = transport && locations.map(({ kt, lk }) => ({ kt, lk }));
-    const expected = transport && options?.key && { kt: options.key.kt, pk: options.key.pk };
+    const parents = strictRoute ? locations.map(({ kt, lk }) => ({ kt, lk })) : void 0;
+    const expected = requestedKey && { kt: requestedKey.kt, pk: requestedKey.pk };
     const request = transport && prepareCreate(transport, operationContext.path, itemToCreate,
       requestOptions.isAuthenticated ?? true);
     const retryConfig = {
@@ -111,14 +112,12 @@ export const getCreateOperation = <
         received = true;
         const result = await utilities.processOne(Promise.resolve(raw));
         utilities.validatePK(result);
-        if (request) {
-          const id = result?.key?.pk;
-          if (!Number.isFinite(id) && !(typeof id === 'string' && id.length)) {
-            throw new Error('Replay response lacks a record identifier');
-          }
-          checkWriteRoute(result.key, expected, parents);
-          if (parents?.length && !result.key.loc) throw new Error('Replay response lacks parent locations');
+        const id = result?.key?.pk;
+        if (!Number.isFinite(id) && !(typeof id === 'string' && id.length)) {
+          throw new Error('Create response lacks a record identifier');
         }
+        checkWriteRoute(result.key, expected, parents);
+        if (parents?.length && !result.key.loc) throw new Error('Create response lacks parent locations');
         return result;
       } catch (error) {
         lastError = error;

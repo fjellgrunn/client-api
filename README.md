@@ -176,6 +176,12 @@ commit. Catch `isCreateOutcomeUnknown(error)`, reconcile with the server using
 a business identifier or `error.requestId` if present, and avoid starting a
 second create until the outcome is known. HTTP conflicts remain conflicts.
 
+A success response must contain a usable record identifier. Numeric zero
+is valid. An absent identifier, a key that differs from the requested key,
+or a mismatched parent path on a typed route leaves the outcome unknown.
+Even with replay enabled the client never sends another POST to fix an
+invalid response. Reconcile the original write first.
+
 `readRetryConfig` overrides the shared retry settings on `get` and `find`.
 `writeRetryConfig` overrides them on `update`, `remove` and replayable creates.
 A zero limit disables retries. These options do not add retry loops to other

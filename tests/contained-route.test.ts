@@ -18,6 +18,23 @@ function fixture() {
 }
 
 describe('explicit contained routes', () => {
+  it.each([{ parents: void 0 }, { parents: [{ kt: 'player', lk: 0 }, { kt: 'team', lk: 'B' }] }])(
+    'reports an absent or mismatched created parent as unknown after a single POST (%j)', async ({ parents }) => {
+      const { client, httpPost } = fixture();
+      httpPost.mockResolvedValue({ key: { ...key, loc: parents } });
+      await expect(client.create({}, { locations: loc })).rejects.toMatchObject({ outcome: 'unknown' });
+      expect(httpPost).toHaveBeenCalledOnce();
+    });
+
+  it('accepts the decimal URL spelling of a numeric location without accepting a padded ID', async () => {
+    const { client, httpPost } = fixture();
+    const reply = (lk: string) => ({ key: { ...key, loc: [{ kt: 'player', lk }, loc[1]] } });
+    httpPost.mockResolvedValueOnce(reply('0')).mockResolvedValueOnce(reply('00'));
+    await expect(client.create({}, { locations: loc })).resolves.toMatchObject(reply('0'));
+    await expect(client.create({}, { locations: loc })).rejects.toMatchObject({ outcome: 'unknown' });
+    expect(httpPost).toHaveBeenCalledTimes(2);
+  });
+
   it('uses exact aliases, escapes each identifier, and keeps numeric zero', async () => {
     const { client, httpGet, httpPost } = fixture();
     await client.get(key);

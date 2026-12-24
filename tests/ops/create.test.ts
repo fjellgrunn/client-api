@@ -418,7 +418,7 @@ describe("getCreateOperation", () => {
         }
       };
 
-      const createdComplexItem = { ...complexItem, id: "complex-123" };
+      const createdComplexItem = { ...complexItem, id: "complex-123", key: { kt: "test", pk: "complex-123" } };
       mockHttpApi.httpPost = vi.fn().mockResolvedValue(createdComplexItem);
 
       // Execute
