@@ -6,6 +6,7 @@ import {
 } from "@fjell/types";
 import { HttpApi } from "@fjell/http-api";
 
+import { checkWriteRoute } from '../routePath.js';
 import { ClientApiOptions } from "../ClientApiOptions.js";
 import LibLogger from "../logger.js";
 import { Utilities } from "../Utilities.js";
@@ -31,6 +32,7 @@ export const getUpdateOperation = <
     ik: PriKey<S> | ComKey<S, L1, L2, L3, L4, L5>,
     item: Partial<Item<S, L1, L2, L3, L4, L5>>,
   ): Promise<V> => {
+    if (apiOptions.parentTypes) checkWriteRoute(item.key, ik, void 0);
     const requestOptions = Object.assign({}, apiOptions.putOptions, { isAuthenticated: apiOptions.writeAuthenticated });
     const keyStr = JSON.stringify(ik);
     
@@ -53,7 +55,8 @@ export const getUpdateOperation = <
       initialDelayMs: 1000,
       maxDelayMs: 30000,
       backoffMultiplier: 2,
-      ...apiOptions.retryConfig
+      ...apiOptions.retryConfig,
+      ...apiOptions.writeRetryConfig
     };
 
     let lastError: any = null;

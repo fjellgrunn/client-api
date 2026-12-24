@@ -70,7 +70,8 @@ export const getFindOperation = <
       initialDelayMs: 1000,
       maxDelayMs: 30000,
       backoffMultiplier: 2,
-      ...apiOptions.retryConfig
+      ...apiOptions.retryConfig,
+      ...apiOptions.readRetryConfig
     };
 
     let lastError: any = null;

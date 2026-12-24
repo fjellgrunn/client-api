@@ -148,14 +148,16 @@ export class HttpWrapper {
     operationName: string,
     context?: Record<string, any>
   ): Promise<T> {
+    // A generic wrapper cannot establish that a server deduplicates POSTs.
+    const maxRetries = operationName.toUpperCase() === 'POST' ? 0 : this.retryConfig.maxRetries;
     let lastError: ClientApiError | null = null;
     const startTime = Date.now();
 
-    for (let attempt = 0; attempt <= this.retryConfig.maxRetries; attempt++) {
+    for (let attempt = 0; attempt <= maxRetries; attempt++) {
       try {
         logger.debug(`Executing ${operationName}`, {
           attempt: attempt + 1,
-          maxRetries: this.retryConfig.maxRetries + 1,
+          maxRetries: maxRetries + 1,
           ...context
         });
 
@@ -174,7 +176,7 @@ export class HttpWrapper {
         lastError = this.convertToClientApiError(error, operationName, context);
 
         // Don't retry on the last attempt
-        if (attempt === this.retryConfig.maxRetries) {
+        if (attempt === maxRetries) {
           break;
         }
 
@@ -210,16 +212,18 @@ export class HttpWrapper {
       errorMessage: lastError?.message,
       errorType: lastError?.constructor?.name,
       isRetryable: lastError?.isRetryable,
-      totalAttempts: this.retryConfig.maxRetries + 1,
+      totalAttempts: maxRetries + 1,
       duration: Date.now() - startTime,
       retryConfig: {
-        maxRetries: this.retryConfig.maxRetries,
+        maxRetries,
         initialDelayMs: this.retryConfig.initialDelayMs,
         backoffMultiplier: this.retryConfig.backoffMultiplier
       },
-      suggestion: lastError?.isRetryable
-        ? 'Error is retryable but all attempts exhausted. Check network connectivity, server status, and increase retry limits if needed.'
-        : 'Error is not retryable. Check request parameters, authentication, and server-side validation.',
+      suggestion: operationName.toUpperCase() === 'POST'
+        ? 'Reconcile the write with the server before trying again.'
+        : lastError?.isRetryable
+          ? 'Error is retryable but all attempts exhausted. Check network connectivity, server status, and increase retry limits if needed.'
+          : 'Error is not retryable. Check request parameters, authentication, and server-side validation.',
       ...context
     });
 

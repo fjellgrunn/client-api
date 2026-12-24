@@ -12,6 +12,7 @@ import {
 import { validatePK as coreValidatePK } from "@fjell/validation";
 
 import LibLogger from "./logger.js";
+import { routePath } from './routePath.js';
 import deepmerge from "deepmerge";
 
 const logger = LibLogger.get('client-api', 'Utility');
@@ -42,14 +43,16 @@ export const createUtilities = <
   L3 extends string = never,
   L4 extends string = never,
   L5 extends string = never
->(pkType: S, pathNames: string[]): Utilities<V, S, L1, L2, L3, L4, L5> => {
+>(pkType: S, pathNames: string[], parentTypes?: readonly string[]): Utilities<V, S, L1, L2, L3, L4, L5> => {
 
   logger.default('createUtilities', { pkType, pathNames });
 
+  const route = parentTypes && routePath(pkType, pathNames, parentTypes);
   const verifyLocations = (
     locations: LocKeyArray<L1, L2, L3, L4, L5> | [] | never,
   ): boolean => {
 
+    if (route) return route.verify(locations);
     if (locations && locations.length < pathNames.length - 1) {
       throw new Error('Not enough locations for pathNames: locations:'
         + locations.length + ' pathNames:' + pathNames.length);
@@ -109,6 +112,7 @@ export const createUtilities = <
     ):
       string => {
 
+      if (route) return route.path(key);
       const localPathNames = [...pathNames];
       logger.default('getPath', { key, pathNames: localPathNames });
 

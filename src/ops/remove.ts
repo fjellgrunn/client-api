@@ -52,7 +52,8 @@ export const getRemoveOperation = <
       initialDelayMs: 1000,
       maxDelayMs: 30000,
       backoffMultiplier: 2,
-      ...apiOptions.retryConfig
+      ...apiOptions.retryConfig,
+      ...apiOptions.writeRetryConfig
     };
 
     let lastError: any = null;

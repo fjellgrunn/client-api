@@ -40,8 +40,7 @@ export function shouldRetryError(error: any): boolean {
   if (error.code === 'ECONNREFUSED' ||
     error.code === 'ENOTFOUND' ||
     error.code === 'ENETUNREACH' ||
-    error.message?.includes('timeout') ||
-    error.message?.includes('network')) {
+    (typeof error.message === 'string' && (error.message.includes('timeout') || error.message.includes('network')))) {
     return true;
   }
 

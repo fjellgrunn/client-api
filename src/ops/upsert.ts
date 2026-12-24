@@ -7,6 +7,7 @@ import {
 } from "@fjell/types";
 import { HttpApi } from "@fjell/http-api";
 
+import { checkWriteRoute } from '../routePath.js';
 import { ClientApiOptions } from "../ClientApiOptions.js";
 import LibLogger from "../logger.js";
 import { Utilities } from "../Utilities.js";
@@ -32,6 +33,7 @@ export const getUpsertOperation = <
     locations?: LocKeyArray<L1, L2, L3, L4, L5>,
     options?: UpdateOptions
   ): Promise<V> => {
+    if (apiOptions.parentTypes) checkWriteRoute(item.key, key, locations);
     const requestOptions = Object.assign({}, apiOptions.putOptions, { isAuthenticated: apiOptions.writeAuthenticated });
     logger.default('upsert', { key, item, locations, options, requestOptions });
 
