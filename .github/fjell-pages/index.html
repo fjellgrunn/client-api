@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c3636">
+<meta name="description" content="Adapts primary and contained operations to a configured HTTP API.">
+<meta property="og:title" content="Fjell Client API">
+<meta property="og:image" content="https://fjellgrunn.github.io/client-api/client-api.webp">
+<meta property="og:image:alt" content="An Arctic tern flies toward a fishing village">
+<title>Client API · Fjell</title>
+<link rel="canonical" href="https://getfjell.com/client-api.html">
+<link rel="icon" href="fjell.svg">
+<link rel="preload" href="fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="library.css?v=a85c5caa07929cf1">
+<link rel="stylesheet" href="diagrams.css?v=95707baedd74f41c">
+<script src="diagrams.js?v=4cfbca39f902c904" defer></script>
+<script src="editions.js?v=ff63c9750a55a56b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Guide"><a class="brand" href="https://getfjell.com/"><img alt="" width="45" height="45" src="fjell.svg">Fjell</a><a href="https://getfjell.com/client-api.html">Full guide</a><a class="mid" href="https://getfjell.com/components.html">Libraries</a><a href="https://github.com/fjellgrunn/client-api">GitHub <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
+<path d="M3 13 13 3 M4 3h9v9"/></svg></a></nav>
+<main id="main">
+<header><div><div class="ey">Delivery / @fjell/client-api · 5.1.0</div>
+<h1>Client API</h1><p>Adapts primary and contained operations to a configured HTTP API.</p>
+<div class="links"><a class="primary" href="#setup">Get started ↓</a><a href="#diagram">How it works ↓</a></div>
+</div>
+<figure class="cover"><img class="print" src="client-api.webp" width="758" height="502" alt="An Arctic tern flies toward a fishing village" fetchpriority="high"><figcaption><b>FIG. 13</b> Client requests</figcaption></figure>
+</header>
+<section class="operation-chart" id="diagram" data-flow="client-api" aria-labelledby="flow-title-client-api">
+<div class="flow-head"><span>Compare outcomes</span><a href="https://getfjell.com/diagrams.html#flow-client-api">All diagrams →</a></div>
+<h2 id="flow-title-client-api">Which data can the client send back?</h2>
+<div class="case-switch" role="group" aria-label="Compare outcomes for client requests" hidden><button type="button" data-show="summary" aria-controls="client-api-summary">Summary</button><button type="button" data-show="edit" aria-controls="client-api-edit">Edit</button></div>
+<div class="scenes" aria-live="polite" aria-atomic="true"><figure class="case" data-scenario="summary" id="client-api-summary">
+
+<div class="drawing line"><div class="station pos-1 plain"><svg class="glyph" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14a6 6 0 1 0-4-4l-8 8v4h5v-3h3v-2zM16 8h.1"/></svg><span><strong>Request</strong><small>full key</small></span></div><div class="station pos-2 plain"><svg class="glyph" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h18m-5-5 5 5-5 5M22 17H4m5-5-5 5 5 5"/></svg><span><strong>HTTP</strong><small>GET entry 0</small></span></div><div class="station pos-3 plain"><svg class="glyph" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v5h5M9 12h6M9 16h5"/></svg><span><strong>Summary</strong><small>amount · USD</small></span></div><div class="station pos-4 plain"><svg class="glyph" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h20v16H2zM2 9h20M6 6.5h.1M9 6.5h.1"/></svg><span><strong>View</strong><small>−$12.50</small></span></div><div aria-hidden="true" class="wire wire-1"><svg width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 100 100" fill="none"><path vector-effect="non-scaling-stroke" d="M0 50H100"/></svg><i class="tip mid"></i></div><div aria-hidden="true" class="wire wire-2"><svg width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 100 100" fill="none"><path vector-effect="non-scaling-stroke" d="M0 50H100"/></svg><i class="tip mid"></i></div><div aria-hidden="true" class="wire wire-3"><svg width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 100 100" fill="none"><path vector-effect="non-scaling-stroke" d="M0 50H100"/></svg><i class="tip mid"></i></div></div>
+<figcaption><b>Summary</b> A summary has enough information to display the charge. It omits fields the server must retain, such as the category in this view.</figcaption>
+</figure><figure class="case" data-scenario="edit" id="client-api-edit">
+
+<div class="drawing line"><div class="station pos-1 plain"><svg class="glyph" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h20v16H2zM2 9h20M6 6.5h.1M9 6.5h.1"/></svg><span><strong>View</strong><small>Books</small></span></div><div class="station pos-2 plain"><svg class="glyph" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15 17 2l5 5L9 20l-7 2zM14 5l5 5M4 15l5 5"/></svg><span><strong>Intent</strong><small>set Travel</small></span></div><div class="station pos-3 plain"><svg class="glyph" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14a6 6 0 1 0-4-4l-8 8v4h5v-3h3v-2zM16 8h.1"/></svg><span><strong>Request</strong><small>key + revision</small></span></div><div class="station pos-4 plain"><svg class="glyph" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 5v5c0 6 5 10 9 12 4-2 9-6 9-12V5zM8 12l3 3 5-6"/></svg><span><strong>Server</strong><small>recheck access</small></span></div><div aria-hidden="true" class="wire wire-1"><svg width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 100 100" fill="none"><path vector-effect="non-scaling-stroke" d="M0 50H100"/></svg><i class="tip mid"></i></div><div aria-hidden="true" class="wire wire-2"><svg width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 100 100" fill="none"><path vector-effect="non-scaling-stroke" d="M0 50H100"/></svg><i class="tip mid"></i></div><div aria-hidden="true" class="wire wire-3"><svg width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 100 100" fill="none"><path vector-effect="non-scaling-stroke" d="M0 50H100"/></svg><i class="tip mid"></i></div></div>
+<figcaption><b>Edit</b> Send a narrow edit and the revision that the user saw. The server checks the permission, field policy and authoritative revision before accepting it.</figcaption>
+</figure></div>
+</section>
+<section class="spread">
+<div><div class="ey">In an application</div><h2>Use Item operations from a client</h2><p>A statement view asks for an entry using the full key. The client can translate that question into a root-first request. Hydrate event timestamps at the boundary and preserve the difference between a full Item and a limited summary.</p></div>
+<div><div class="ey">For people and agents</div><h2>Test the result</h2><p>Load an entry and check its key against the request. Simulate permission loss and a transport failure. A partial summary must never be sent back as a full replacement.</p>
+<div class="links"><a href="https://getfjell.com/agents.html">Playbooks →</a><a href="https://getfjell.com/studio/index.html">Open Studio →</a></div></div>
+</section>
+<section id="setup" class="setup band">
+<div class="ey">Set up a project</div><h2>Choose your language</h2>
+<p>The Node.js command pins a published release. The Python and Rust links point to specific source revisions. Review the <a href="https://getfjell.com/languages.html#row-client-api">differences between editions</a>.</p>
+<div class="case-switch" role="group" aria-label="Choose an edition" hidden><button type="button" value="typescript" aria-controls="edition-typescript">TypeScript</button><button type="button" value="rust" aria-controls="edition-rust">Rust</button><button type="button" value="python" aria-controls="edition-python">Python</button></div>
+<div aria-live="polite"><div class="code-panel" data-variant="typescript" id="edition-typescript"><strong class="static-label">TypeScript</strong><pre><code data-npm="client-api"><!--email_off-->npm install --save-exact @fjell/client-api@5.1.0<!--/email_off--></code></pre>
+<p>Check your runtime and peer requirements in the <a href="https://github.com/fjellgrunn/client-api#readme">TypeScript package guide <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
+<path d="M3 13 13 3 M4 3h9v9"/></svg></a> and <a href="https://getfjell.com/v5-preview.html">Fjell 5 migration guide</a>.</p></div><div class="code-panel" data-variant="rust" id="edition-rust"><strong class="static-label">Rust</strong><pre><code data-cargo="client-api">fjell-client-api = { git = "https://github.com/fjellgrunn/rust-client-api", rev = "e580172809e3701b54402ae8a73379f7b63ae33b" }</code></pre>
+<p>Client for a supplied GET transport. Add the dependency under <code>[dependencies]</code> in <code>Cargo.toml</code> with Rust 1.89+. Use <code>fjell_client_api</code>.</p>
+<p><a href="https://github.com/fjellgrunn/rust-client-api">Rust source <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
+<path d="M3 13 13 3 M4 3h9v9"/></svg></a> · <a href="https://github.com/fjellgrunn/rust-client-api/blob/e580172809e3701b54402ae8a73379f7b63ae33b/docs/playbooks.md">Playbook <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
+<path d="M3 13 13 3 M4 3h9v9"/></svg></a></p></div><div class="code-panel" data-variant="python" id="edition-python"><strong class="static-label">Python</strong><pre><code data-pip="client-api"><!--email_off-->python -m pip install 'fjell-client-api @ git+https://github.com/fjellgrunn/python-client-api@62aed8f16879e490c31690ef43a61b5baca04846'<!--/email_off--></code></pre>
+<p>Client for a supplied GET transport. Install in an active Python 3.11+ virtual environment with Git. Import <code>fjell_client_api</code>.</p>
+<p><a href="https://github.com/fjellgrunn/python-client-api">Python source <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
+<path d="M3 13 13 3 M4 3h9v9"/></svg></a> · <a href="https://github.com/fjellgrunn/python-client-api/blob/62aed8f16879e490c31690ef43a61b5baca04846/docs/playbooks.md">Playbook <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
+<path d="M3 13 13 3 M4 3h9v9"/></svg></a></p></div></div></section>
+<section class="band"><div class="ey">Library map</div>
+<h2>What connects to Client API?</h2>
+<a href="https://getfjell.com/architecture.html#part-client-api">See all the connections →</a>
+<div class="near"><a href="https://getfjell.com/cache.html"><img class="print" src="cache.webp" width="758" height="502" alt="" loading="lazy" decoding="async"><strong>Cache →</strong><span>Caches Item operations close to the caller and manages freshness and invalidation.</span></a><a href="https://getfjell.com/http-api.html"><img class="print" src="http-api.webp" width="758" height="502" alt="" loading="lazy" decoding="async"><strong>HTTP API →</strong><span>Handles the HTTP transport used by the TypeScript client layer.</span></a><a href="https://getfjell.com/registry.html"><img class="print" src="registry.webp" width="758" height="502" alt="" loading="lazy" decoding="async"><strong>Registry →</strong><span>Connects configured instances by coordinate so related operations can find the right library.</span></a></div>
+</section>
+</main>
+<footer><a class="brand" href="https://getfjell.com/"><img alt="" width="45" height="45" src="fjell.svg">Fjell</a><a href="https://getfjell.com/v5-preview.html">Fjell 5 migration</a><a href="https://getfjell.com/diagrams.html">All diagrams</a><a href="https://getfjell.com/verification.html">Tested revisions</a></footer>
+</body></html>
