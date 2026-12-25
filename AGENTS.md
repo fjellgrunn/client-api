@@ -1,3 +1,23 @@
+# Using @fjell/client-api 5.1.1 with an agent
+
+A caller can construct a valid-looking but wrong URL when a parent contains punctuation or a local ID is zero. Centralize that translation.
+
+**Read first.** Open [FJELL_AGENT.json](FJELL_AGENT.json) beside this file. Check `distribution` against the application before selecting `createCItemApi`. Check the installed version and integrity in the application's lockfile. A repository branch can predate the installed package.
+
+Use the contained client with an injected HTTP API at a local origin. Observe the actual path and query. Confirm that a reversed parent chain is rejected before the HTTP boundary.
+
+**Skip it when appropriate.** An existing generated client which already enforces the same rules may need just a regression test.
+
+**First test.** Make the response carry the key of a different account. Require rejection at the client boundary before state or cache changes.
+
+Choose the [API references](agent/api.md), [integration guide](agent/use.md), [verification steps](agent/verify.md) or [task instructions](agent/SKILL.md). Use the source instructions only in a matching checkout. This guidance grants no access or permission to change a service.
+
+---
+
+## Working in the source repository
+
+The following project notes apply to the source checkout. Some commands and links refer to tests or tools omitted from installed packages. Check the cited revision before comparing results.
+
 # Working on @fjell/client-api
 
 [@fjell/client-api@5.1.0](https://www.npmjs.com/package/@fjell/client-api/v/5.1.0) · [source v5.1.0](https://github.com/fjellgrunn/client-api/tree/909c7fca8fa71bfd693d19b18484853b4b462881) · [field guide](https://getfjell.com/client-api.html?language=typescript)

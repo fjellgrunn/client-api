@@ -1,0 +1,61 @@
+{
+  "format": "fjell.agent/1",
+  "id": "client-api",
+  "title": "Remote reader",
+  "role": "client-api",
+  "language": "typescript",
+  "distribution": {
+    "name": "@fjell/client-api",
+    "channel": "npm",
+    "version": "5.1.1",
+    "entry": "AGENTS.md"
+  },
+  "decision": {
+    "when": "A caller can construct a valid-looking but wrong URL when a parent contains punctuation or a local ID is zero. Centralize that translation.",
+    "skip": "An existing generated client which already enforces the same rules may need just a regression test.",
+    "boundary": "The application owns the allowed origin, authentication, deadlines and retry policy. A URL builder cannot decide whether a write can be replayed."
+  },
+  "integration": {
+    "surface": [
+      "createCItemApi"
+    ],
+    "approach": "Use the contained client with an injected HTTP API at a local origin. Observe the actual path and query. Confirm that a reversed parent chain is rejected before the HTTP boundary.",
+    "discovery": "Look in the exact installed package directory selected by the consumer's lockfile. Multiple copies can coexist."
+  },
+  "exercise": {
+    "task": "Use a recording transport. Issue a contained read where the account text includes a slash and the child number is 0. Verify the returned address.",
+    "accept": "The transport receives one request with the slash encoded within one segment and the final zero preserved.",
+    "reject": "Make the response carry the key of a different account. Require rejection at the client boundary before state or cache changes.",
+    "report": "Return a sanitized method and path, transport count and the test for a conflicting response."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/client-api",
+    "revision": "909c7fca8fa71bfd693d19b18484853b4b462881",
+    "referenceVersion": "5.1.0",
+    "path": "tests/contained-route.test.ts",
+    "sha256": "7fe7dce34b89e9fec811bbb6fbcd7ff2c55e0bb7661810b42607044cc90815c6",
+    "url": "https://github.com/fjellgrunn/client-api/blob/909c7fca8fa71bfd693d19b18484853b4b462881/tests/contained-route.test.ts",
+    "requirements": "Use Node.js 24 and the source lockfile. Run npm test separately for broader coverage. Some full test scripts also run formatting or generate output.",
+    "sourceCommands": [
+      "npm ci",
+      "npx --no-install vitest run tests/contained-route.test.ts"
+    ]
+  },
+  "related": [
+    "http-api",
+    "cache",
+    "express-router"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}

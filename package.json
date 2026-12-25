@@ -1,7 +1,7 @@
 {
   "name": "@fjell/client-api",
   "description": "Client API for Fjell",
-  "version": "5.1.0",
+  "version": "5.1.1",
   "keywords": [
     "client",
     "api",
@@ -38,12 +38,12 @@
     "docs:test": "cd docs && npm run test"
   },
   "dependencies": {
-    "@fjell/core": "5.0.1",
-    "@fjell/http-api": "5.0.1",
-    "@fjell/logging": "5.0.1",
-    "@fjell/registry": "5.0.1",
-    "@fjell/types": "5.0.0",
-    "@fjell/validation": "5.0.1",
+    "@fjell/core": "5.0.3",
+    "@fjell/http-api": "5.0.2",
+    "@fjell/logging": "5.0.2",
+    "@fjell/registry": "5.0.3",
+    "@fjell/types": "5.0.1",
+    "@fjell/validation": "5.0.3",
     "deepmerge": "^4.3.1"
   },
   "devDependencies": {
@@ -80,7 +80,10 @@
     "README.md",
     "LICENSE",
     "CHANGELOG.md",
-    "guide"
+    "guide",
+    "AGENTS.md",
+    "FJELL_AGENT.json",
+    "agent"
   ],
   "overrides": {
     "esbuild": "0.28.1"
