@@ -6,6 +6,18 @@
 
 > Call an Item service from a client. Trace the full key into the request and make sure a failed write cannot be mistaken for success.
 
+## Can an alias or slash change the owner in a URL?
+
+**[@fjell/client-api@5.1.0](https://github.com/fjellgrunn/client-api/tree/909c7fca8fa71bfd693d19b18484853b4b462881) · Node.js 22 + 24**
+
+One request preserved the slash and zero. Reversed parents never reached HTTP.
+
+[Run the example](guide/usage.md) · [View source](https://github.com/fjellgrunn/example-node/blob/a67a9797ed28874a4d0cb6c7c2512ea2673ae076/examples/client-api.mts) · [Agent playbook](guide/playbooks.md) · [When to use it](guide/index.md)
+
+The HTTP endpoint binds only to loopback. Its no-op authorization callback is specific to this synthetic fixture.
+
+> The project notes below span earlier releases. Use the pinned example for a clean install.
+
 HTTP client for Fjell operations.
 
 ## Installation
