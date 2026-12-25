@@ -1,4 +1,10 @@
+[![Fjell Client API · TypeScript. Item operations over HTTP.](https://raw.githubusercontent.com/fjellgrunn/.github/852d51c72c2be6148576036a765d66b113c54f45/art/client-api.jpg)](https://getfjell.com/client-api.html?language=typescript)
+
+[Field guide](https://getfjell.com/client-api.html?language=typescript) · [Diagram](https://getfjell.com/diagrams.html?language=typescript#flow-client-api) · [Connections](https://getfjell.com/architecture.html?language=typescript#part-client-api) · [For agents](https://getfjell.com/agents.html)
+
 # @fjell/client-api
+
+> Call an Item service from a client. Trace the full key into the request and make sure a failed write cannot be mistaken for success.
 
 HTTP client for Fjell operations.
 
