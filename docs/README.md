@@ -1,6 +1,80 @@
-# Fjell Client API
+# @fjell/client-api · Integration
 
-A comprehensive HTTP client library for the Fjell ecosystem. The Client API provides powerful abstractions for HTTP-based data operations, making it easy to build robust client applications that consume REST APIs.
+Builds a client for primary records and records with parent keys. It maps Item operations to HTTP requests and checks that returned keys match the requested type and location.
+
+[npm 5.1.1](https://www.npmjs.com/package/@fjell/client-api/v/5.1.1) · [Release source](https://github.com/fjellgrunn/client-api/tree/e6d7a58e6adcdfca798a89830a6cc470ed3be672) · [Manifest](https://github.com/fjellgrunn/client-api/blob/e6d7a58e6adcdfca798a89830a6cc470ed3be672/package.json)
+
+[Run the example](https://github.com/fjellgrunn/client-api/blob/working/.github/README.md) · [Source](client-api.mjs)
+
+## Access Items over HTTP
+
+Convert a key with nearest-parent-first locations into a root-first request. Verify that the response belongs to the requested record. Keep a summary view separate from a complete Item used for updates.
+
+| API | Use |
+| --- | --- |
+| `createPItemApi` | Configure a client for records identified by a primary key. |
+| `createCItemApi` | Add the location path for records whose IDs are unique only within a parent. |
+| `isCreateOutcomeUnknown` | Check for a create whose outcome is uncertain. Reconcile with the server before retrying. |
+
+A response with the right local ID can still have the wrong parent. Verify the complete key. After an ambiguous create failure, reconcile the server state before retrying.
+
+## Direct dependencies
+
+Declared Fjell dependencies in the [release manifest](https://github.com/fjellgrunn/client-api/blob/e6d7a58e6adcdfca798a89830a6cc470ed3be672/package.json).
+
+- [`@fjell/core`](https://getfjell.com/core.html?language=typescript) · `5.0.3`
+- [`@fjell/http-api`](https://getfjell.com/http-api.html?language=typescript) · `5.0.2`
+- [`@fjell/logging`](https://getfjell.com/logging.html?language=typescript) · `5.0.2`
+- [`@fjell/registry`](https://getfjell.com/registry.html?language=typescript) · `5.0.3`
+- [`@fjell/types`](https://getfjell.com/types.html?language=typescript) · `5.0.1`
+- [`@fjell/validation`](https://getfjell.com/validation.html?language=typescript) · `5.0.3`
+
+## Verify the release
+
+1. Use an empty directory and the [example program](https://github.com/fjellgrunn/client-api/blob/working/docs/client-api.mjs). Check the output against the expected output.
+2. Inspect the dependency tree with `npm ls @fjell/client-api` and confirm `5.1.1`. Match the installed version to the [release source](https://github.com/fjellgrunn/client-api/tree/e6d7a58e6adcdfca798a89830a6cc470ed3be672) before comparing behavior.
+3. Request A/0 and return B/0 from a fake transport. Reject the mismatched response. Exercise missing records, permission loss and a failed connection separately.
+
+## Define the order of a contained route
+
+The first member is the record type. Its immediate parent follows. The client reverses the route aliases when building a root-first URL. Use createClient with an HTTP transport to send a request.
+
+Save [client-api.mjs](https://github.com/fjellgrunn/client-api/blob/working/docs/client-api.mjs) in an empty directory. Run the following with Node.js 22.14+ or 24 and npm.
+
+```sh
+npm install --save-exact @fjell/client-api@5.1.1
+node client-api.mjs
+```
+
+```js
+import { defineContainedRoute } from "@fjell/client-api";
+
+const route = defineContainedRoute(
+  ["entry", "entries"],
+  ["statement", "statements"],
+  ["account", "accounts"]
+);
+console.log(route.kta.join(" > "));
+```
+
+Expected output
+
+```text
+entry > statement > account
+```
+
+## Related APIs
+
+- [Scope and invalidate cached data](https://getfjell.com/cache.html?language=typescript)
+- [Request and response handling](https://getfjell.com/http-api.html?language=typescript)
+- [Resolve an operation by coordinate](https://getfjell.com/registry.html?language=typescript)
+- [Key equality and store behavior](https://getfjell.com/core.html?language=typescript)
+- [Selection and access checks](https://getfjell.com/graph.html?language=typescript)
+
+[API reference](https://getfjell.com/client-api.html?language=typescript) · [Diagram](https://getfjell.com/diagrams.html?language=typescript#flow-client-api) · [Dependencies](https://getfjell.com/architecture.html?language=typescript#part-client-api) · [Tests](https://getfjell.com/client-api.html?language=typescript#reference-check)
+
+<details>
+<summary>Earlier API examples and project notes</summary>
 
 ## Installation
 
@@ -163,3 +237,5 @@ This library is part of the Fjell ecosystem. For contributing guidelines and dev
 ## License
 
 Licensed under Apache-2.0. See LICENSE file for details.
+
+</details>
