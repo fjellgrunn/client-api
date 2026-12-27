@@ -3,36 +3,93 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0c3636">
-<meta name="description" content="Adapts primary and contained operations to a configured HTTP API.">
-<meta property="og:title" content="Fjell Client API">
+<meta name="theme-color" content="#103937">
+<meta name="description" content="Builds a client for primary records and records with parent keys. It maps Item operations to HTTP requests and checks that returned keys match the requested type and location.">
+<meta property="og:title" content="@fjell/client-api · Access Items over HTTP">
 <meta property="og:image" content="https://fjellgrunn.github.io/client-api/client-api.webp">
 <meta property="og:image:alt" content="An Arctic tern flies toward a fishing village">
-<title>Client API · Fjell</title>
+<title>@fjell/client-api · Access Items over HTTP · Fjell</title>
 <link rel="canonical" href="https://getfjell.com/client-api.html">
 <link rel="icon" href="fjell.svg">
-<link rel="preload" href="fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="library.css?v=a85c5caa07929cf1">
+<link rel="stylesheet" href="library.css?v=9fe5e80d341156c5">
 <link rel="stylesheet" href="diagrams.css?v=95707baedd74f41c">
 <script src="links.js?v=37220277795cd688" defer></script>
 <script src="diagrams.js?v=73246821e0d92d3d" defer></script>
-<script src="editions.js?v=4dd3285d86f2de45" defer></script>
+<script src="editions.js?v=29bcd4b8e77cf7ee" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<nav aria-label="Guide"><a class="brand" href="https://getfjell.com/"><img alt="" width="45" height="45" src="fjell.svg">Fjell</a><a href="https://getfjell.com/client-api.html">Full guide</a><a class="mid" href="https://getfjell.com/components.html">Libraries</a><a href="https://github.com/fjellgrunn/client-api">GitHub <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
-<path d="M3 13 13 3 M4 3h9v9"/></svg></a></nav>
+<nav aria-label="Documentation">
+<a class="brand" href="https://getfjell.com/"><img alt="" width="36" height="36" src="fjell.svg">Fjell</a>
+<a class="optional" href="https://getfjell.com/getting-started.html">Get started</a>
+<a class="optional" href="https://getfjell.com/components.html">Libraries</a>
+<a href="https://getfjell.com/client-api.html">Full guide</a>
+<a href="https://github.com/fjellgrunn/client-api">GitHub</a>
+</nav>
 <main id="main">
-<header><div><div class="ey">Delivery / @fjell/client-api · 5.1.0</div>
-<h1>Client API</h1><p>Adapts primary and contained operations to a configured HTTP API.</p>
-<div class="links"><a class="primary" href="#setup">Get started ↓</a><a href="#diagram">How it works ↓</a></div>
-</div>
-<figure class="cover"><img class="print" src="client-api.webp" width="758" height="502" alt="An Arctic tern flies toward a fishing village" fetchpriority="high"><figcaption><b>FIG. 13</b> Client requests</figcaption></figure>
+<div class="intro">
+<header>
+<div class="ey">Delivery · 5.1.1</div>
+<h1>@fjell/client-api</h1>
+<p class="lead">Builds a client for primary records and records with parent keys. It maps Item operations to HTTP requests and checks that returned keys match the requested type and location.</p>
+<p>Convert a key with nearest-parent-first locations into a root-first request. Verify that the response belongs to the requested record. Keep a summary view separate from a complete Item used for updates.</p>
+<div class="actions"><a class="primary" href="#exercise">Run the example</a><a href="#diagram">View the diagram</a></div>
 </header>
+<section class="setup" id="setup" aria-labelledby="install-title">
+<h2 id="install-title">Installation</h2>
+<div class="case-switch" role="group" aria-label="Choose a language" hidden><button type="button" value="typescript" aria-controls="edition-typescript">TypeScript</button><button type="button" value="python" aria-controls="edition-python">Python</button><button type="button" value="rust" aria-controls="edition-rust">Rust</button></div>
+<div class="edition" id="edition-typescript"><h3 class="static-label">TypeScript</h3>
+<div class="release"><strong>@fjell/client-api</strong><span><a href="https://www.npmjs.com/package/@fjell/client-api/v/5.1.1">npm · 5.1.1</a></span></div>
+<pre class="wrap" tabindex="0" aria-label="TypeScript setup"><code>npm install --save-exact @fjell/client-api@5.1.1</code></pre>
+<p>Use Node.js 22.14+ or 24 with npm.</p>
+<h3>Public API</h3><div class="api"><code>createPItemApi</code><code>createCItemApi</code><code>isCreateOutcomeUnknown</code></div>
+<p><a href="https://github.com/fjellgrunn/client-api/tree/e6d7a58e6adcdfca798a89830a6cc470ed3be672">Versioned source</a> · <a href="https://getfjell.com/client-api.html?language=typescript#reference-check">TypeScript tests</a></p>
+</div>
+<div class="edition" id="edition-python"><h3 class="static-label">Python</h3>
+<div class="release"><strong>fjell-client-api</strong><span>Source preview · 62aed8f16</span></div>
+<pre class="wrap" tabindex="0" aria-label="Python setup"><code>python -m pip install &#x27;fjell-client-api @ git+https://github.com/fjellgrunn/python-client-api@62aed8f16879e490c31690ef43a61b5baca04846&#x27;</code></pre>
+<p>Use Python 3.11 or later with Git in a virtual environment.</p><p>Read an Item through a supplied GET transport and verify the complete key in the response. The host handles connection, authentication and timeouts.</p>
+<h3>Public API</h3><div class="api"><code>Client</code></div>
+<p><a href="https://github.com/fjellgrunn/python-client-api/tree/62aed8f16879e490c31690ef43a61b5baca04846">Versioned source</a> · <a href="https://getfjell.com/client-api.html?language=python#reference-check">Python tests</a></p>
+</div>
+<div class="edition" id="edition-rust"><h3 class="static-label">Rust</h3>
+<div class="release"><strong>fjell-client-api</strong><span>Source preview · e58017280</span></div>
+<pre class="wrap" tabindex="0" aria-label="Rust setup"><code>fjell-client-api = { git = &quot;https://github.com/fjellgrunn/rust-client-api&quot;, rev = &quot;e580172809e3701b54402ae8a73379f7b63ae33b&quot; }</code></pre>
+<p>Add this entry to <code>[dependencies]</code> in Cargo.toml. Use Rust 1.89 or later and Git.</p><p>Read an Item through a supplied GET transport and verify the complete key in the response. The host handles connection, authentication and timeouts.</p>
+<h3>Public API</h3><div class="api"><code>Client</code></div>
+<p><a href="https://github.com/fjellgrunn/rust-client-api/tree/e580172809e3701b54402ae8a73379f7b63ae33b">Versioned source</a> · <a href="https://getfjell.com/client-api.html?language=rust#reference-check">Rust tests</a></p>
+</div>
+</section>
+</div>
+<section class="example" id="exercise" aria-labelledby="exercise-title">
+<div>
+<div class="ey">Node.js example</div>
+<h2 id="exercise-title">Define the order of a contained route</h2>
+<p>The first member is the record type. Its immediate parent follows. The client reverses the route aliases when building a root-first URL. Use createClient with an HTTP transport to send a request.</p>
+<p>In an empty directory, <a href="client-api.mjs" download>save client-api.mjs</a>. Run these commands with Node.js 22.14+ or 24.</p>
+<h3>Install and run</h3>
+<pre class="wrap" tabindex="0" aria-label="Install and run"><code>npm install --save-exact @fjell/client-api@5.1.1
+node client-api.mjs</code></pre>
+<h3>Expected output</h3>
+<pre class="wrap output" tabindex="0" aria-label="Expected output"><code>entry &gt; statement &gt; account</code></pre>
+</div>
+<div>
+<div class="source-head"><code>client-api.mjs</code><a href="client-api.mjs" download>Download source</a></div>
+<pre class="wrap" tabindex="0" aria-label="Example program"><code>import { defineContainedRoute } from &quot;@fjell/client-api&quot;;
+
+const route = defineContainedRoute(
+  [&quot;entry&quot;, &quot;entries&quot;],
+  [&quot;statement&quot;, &quot;statements&quot;],
+  [&quot;account&quot;, &quot;accounts&quot;]
+);
+console.log(route.kta.join(&quot; &gt; &quot;));
+</code></pre>
+</div>
+</section>
 <section class="operation-chart" id="diagram" data-flow="client-api" aria-labelledby="flow-title-client-api">
 <div class="flow-head"><span>Compare outcomes</span><a href="https://getfjell.com/diagrams.html#flow-client-api">All diagrams →</a></div>
-<h2 id="flow-title-client-api">Which data can the client send back?</h2>
+<h2 id="flow-title-client-api">Read projections and edit requests</h2>
 <div class="case-switch" role="group" aria-label="Compare outcomes for client requests" hidden><button type="button" data-show="summary" aria-controls="client-api-summary">Summary</button><button type="button" data-show="edit" aria-controls="client-api-edit">Edit</button></div>
 <div class="scenes" aria-live="polite" aria-atomic="true"><figure class="case" data-scenario="summary" id="client-api-summary">
 
@@ -44,50 +101,17 @@
 <figcaption><b>Edit</b> Send a narrow edit and the revision that the user saw. The server checks the permission, field policy and authoritative revision before accepting it.</figcaption>
 </figure></div>
 </section>
-<section class="spread">
-<div><div class="ey">In an application</div><h2>Use Item operations from a client</h2><p>A statement view asks for an entry using the full key. The client can translate that question into a root-first request. Hydrate event timestamps at the boundary and preserve the difference between a full Item and a limited summary.</p></div>
-<div><div class="ey">For people and agents</div><h2>Test the result</h2><p>Load an entry and check its key against the request. Simulate permission loss and a transport failure. A partial summary must never be sent back as a full replacement.</p>
-<div class="links"><a href="https://getfjell.com/agents.html">Playbooks →</a><a href="https://getfjell.com/studio/index.html">Open Studio →</a></div></div>
-</section>
-<section id="setup" class="setup band">
-<div class="ey">Set up a project</div><h2>Choose your language</h2>
-<p>The Node.js command pins a published release. The Python and Rust links point to specific source revisions. Review the <a href="https://getfjell.com/languages.html#row-client-api">differences between editions</a>.</p>
-<div class="case-switch" role="group" aria-label="Choose an edition" hidden><button type="button" value="typescript" aria-controls="edition-typescript">TypeScript</button><button type="button" value="rust" aria-controls="edition-rust">Rust</button><button type="button" value="python" aria-controls="edition-python">Python</button></div>
-<div aria-live="polite"><div class="code-panel" data-variant="typescript" id="edition-typescript"><strong class="static-label">TypeScript</strong><pre><code data-npm="client-api"><!--email_off-->npm install --save-exact @fjell/client-api@5.1.0<!--/email_off--></code></pre>
-<p>Check your runtime and peer requirements in the <a href="https://github.com/fjellgrunn/client-api#readme">TypeScript package guide <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
-<path d="M3 13 13 3 M4 3h9v9"/></svg></a> and <a href="https://getfjell.com/v5-preview.html">Fjell 5 migration guide</a>.</p></div><div class="code-panel" data-variant="rust" id="edition-rust"><strong class="static-label">Rust</strong><pre><code data-cargo="client-api">fjell-client-api = { git = "https://github.com/fjellgrunn/rust-client-api", rev = "e580172809e3701b54402ae8a73379f7b63ae33b" }</code></pre>
-<p>Client for a supplied GET transport. Add the dependency under <code>[dependencies]</code> in <code>Cargo.toml</code> with Rust 1.89+. Use <code>fjell_client_api</code>.</p>
-<p><a href="https://github.com/fjellgrunn/rust-client-api">Rust source <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
-<path d="M3 13 13 3 M4 3h9v9"/></svg></a> · <a href="https://github.com/fjellgrunn/rust-client-api/blob/e580172809e3701b54402ae8a73379f7b63ae33b/docs/playbooks.md">Playbook <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
-<path d="M3 13 13 3 M4 3h9v9"/></svg></a></p></div><div class="code-panel" data-variant="python" id="edition-python"><strong class="static-label">Python</strong><pre><code data-pip="client-api"><!--email_off-->python -m pip install 'fjell-client-api @ git+https://github.com/fjellgrunn/python-client-api@62aed8f16879e490c31690ef43a61b5baca04846'<!--/email_off--></code></pre>
-<p>Client for a supplied GET transport. Install in an active Python 3.11+ virtual environment with Git. Import <code>fjell_client_api</code>.</p>
-<p><a href="https://github.com/fjellgrunn/python-client-api">Python source <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
-<path d="M3 13 13 3 M4 3h9v9"/></svg></a> · <a href="https://github.com/fjellgrunn/python-client-api/blob/62aed8f16879e490c31690ef43a61b5baca04846/docs/playbooks.md">Playbook <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
-<path d="M3 13 13 3 M4 3h9v9"/></svg></a></p></div></div></section>
-<section class="band spread" id="exercise">
-<div><div class="ey">Node.js Lab / @fjell/client-api</div>
-<h2>Can an alias or slash change the owner in a URL?</h2><p>A contained client turns the nearest-parent-first key into a root-first route. The slash in a club name stays inside a single segment and zero remains visible. The client rejects reversed parents. The fixture refuses file uploads. Only one HTTP request reaches the server.</p>
-<div class="links"><a href="https://github.com/fjellgrunn/example-node/blob/a67a9797ed28874a4d0cb6c7c2512ea2673ae076/examples/client-api.mts">View the program <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
-<path d="M3 13 13 3 M4 3h9v9"/></svg></a><a href="https://github.com/fjellgrunn/example-node/releases/tag/v0.1.0">Get the lab <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
-<path d="M3 13 13 3 M4 3h9v9"/></svg></a></div></div>
-<div><div class="ey">Observed on Node 22 + 24</div><p><strong>One request preserved the slash and zero. Reversed parents never reached HTTP.</strong></p>
-<p>The HTTP endpoint binds only to loopback. Its no-op authorization callback is specific to this synthetic fixture.</p></div></section>
-<section class="spread" id="decision">
-<div><div class="ey">Choosing a component</div><h2>When to use Client API</h2>
-<p>Let application code request a complete key through an HTTP client instead of rebuilding routes in each view.</p>
-<p>The host chooses the authenticated transport, allowed origin, deadlines and error policy. Check the actual response contract.</p>
-<div class="links"><a href="https://getfjell.com/navigator.html#choose">Compare options →</a><a href="https://getfjell.com/agents/client-api.json">For agents (JSON)</a></div></div>
-<div><div class="ey">Field Library / Api</div>
-<h2>Which fields and identifiers should cross a public interface?</h2>
-<p>Return a sibling team’s key from a fake transport. Refuse to render the answer even though its local number is correct.</p>
-<div class="links"><a href="https://getfjell.com/books.html#route-api">Read the chapters →</a><a href="https://github.com/fjellgrunn/client-api/tree/909c7fca8fa71bfd693d19b18484853b4b462881">TypeScript v5.1.0 source <svg class="external" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65">
-<path d="M3 13 13 3 M4 3h9v9"/></svg></a></div></div>
-</section>
-<section class="band"><div class="ey">Library map</div>
-<h2>What connects to Client API?</h2>
-<a href="https://getfjell.com/architecture.html#part-client-api">See all the connections →</a>
-<div class="near"><a href="https://getfjell.com/cache.html"><img class="print" src="cache.webp" width="758" height="502" alt="" loading="lazy" decoding="async"><strong>Cache →</strong><span>Caches Item operations close to the caller and manages freshness and invalidation.</span></a><a href="https://getfjell.com/http-api.html"><img class="print" src="http-api.webp" width="758" height="502" alt="" loading="lazy" decoding="async"><strong>HTTP API →</strong><span>Handles the HTTP transport used by the TypeScript client layer.</span></a><a href="https://getfjell.com/registry.html"><img class="print" src="registry.webp" width="758" height="502" alt="" loading="lazy" decoding="async"><strong>Registry →</strong><span>Connects configured instances by coordinate so related operations can find the right library.</span></a></div>
+<section class="notes" id="decision">
+<div><h2>Access Items over HTTP</h2>
+<p>A response with the right local ID can still have the wrong parent. Verify the complete key. After an ambiguous create failure, reconcile the server state before retrying.</p>
+<h3>What to verify</h3><p>Request A/0 and return B/0 from a fake transport. Reject the mismatched response. Exercise missing records, permission loss and a failed connection separately.</p>
+<p><a href="https://getfjell.com/client-api.html#reference-check">Implementation checks</a> · <a href="https://getfjell.com/agents.html#guide-client-api">API guide for agents</a></p>
+</div>
+<div><h2>Related libraries</h2><ul><li><a href="https://getfjell.com/cache.html">Scope and invalidate cached data</a></li><li><a href="https://getfjell.com/http-api.html">Request and response handling</a></li><li><a href="https://getfjell.com/registry.html">Resolve an operation by coordinate</a></li><li><a href="https://getfjell.com/core.html">Key equality and store behavior</a></li><li><a href="https://getfjell.com/graph.html">Selection and access checks</a></li></ul>
+<p><a href="https://getfjell.com/architecture.html#part-client-api">Dependencies</a> · <a href="https://getfjell.com/navigator.html#choose">Compare adapters</a></p>
+</div>
 </section>
 </main>
-<footer><a class="brand" href="https://getfjell.com/"><img alt="" width="45" height="45" src="fjell.svg">Fjell</a><a href="https://getfjell.com/v5-preview.html">Fjell 5 migration</a><a href="https://getfjell.com/diagrams.html">All diagrams</a><a href="https://getfjell.com/verification.html">Tested revisions</a></footer>
-</body></html>
+<footer><a href="https://getfjell.com/items.html">Items and keys</a><a href="https://getfjell.com/storage.html">Storage adapters</a><a href="https://getfjell.com/v5-preview.html">Fjell 5 migration</a><a href="https://getfjell.com/example-node.html#case-client-api">Node.js Lab</a><a href="https://getfjell.com/agents/client-api.json">API metadata (JSON)</a></footer>
+</body>
+</html>
